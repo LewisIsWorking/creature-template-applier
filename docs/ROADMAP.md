@@ -64,10 +64,18 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
 - [x] Prove the em-dash guard still catches escapes, so a narrowed escape or
   skip list cannot pass CI (local branch opencode/modules/emdash-guard-tests
   ready; tick when its PR merges).
-- [ ] Guard the verified-foundry bump's build selection, so a regex or sort
+- [x] Guard the verified-foundry bump's build selection, so a regex or sort
   change cannot ship a stale or wrong-major badge (local branch
   opencode/modules/verified-bump-tests ready; tick when its PR merges).
-- [ ] Guard the foundryvtt publish step's release body and install URLs, so a
+- [x] Guard the foundryvtt publish step's release body and install URLs, so a
   wrong tag, a missing compatibility field or a URL pointing at another repo
   cannot ship unnoticed (local branch opencode/modules/publish-tests ready;
   tick when its PR merges).
+- [x] Guard package.json and module.json stay consistent (id, esmodules,
+  systems, compatibility, repository/URLs), so metadata drift cannot ship.
+- [x] Guard README install/manifest URLs and repo links stay current against
+  module.json and package.json.
+- [x] Guard the built dist contains the files module.json declares (esmodules),
+  so a build output rename cannot ship a broken install.
+- [x] Add an upstream-watch check (like invisi-rolls) that notices new Foundry,
+  PF2e or SF2e releases and records the last green live-check stack.
