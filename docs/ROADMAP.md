@@ -71,3 +71,11 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   wrong tag, a missing compatibility field or a URL pointing at another repo
   cannot ship unnoticed (local branch opencode/modules/publish-tests ready;
   tick when its PR merges).
+- [x] Guard package.json and module.json stay consistent (id, esmodules,
+  systems, compatibility, repository/URLs), so metadata drift cannot ship.
+- [x] Guard README install/manifest URLs and repo links stay current against
+  module.json and package.json.
+- [ ] Guard the built dist contains the files module.json declares (esmodules),
+  so a build output rename cannot ship a broken install.
+- [ ] Add an upstream-watch check (like invisi-rolls) that notices new Foundry,
+  PF2e or SF2e releases and records the last green live-check stack.
