@@ -88,3 +88,6 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   unapplyable.
 - [x] Guard the live-check summary exits non-zero when any check fails, so a
   red C99 or C98 run cannot be recorded as green.
+- [x] Guard built template items own their nested rule data and by-hand list,
+  so Foundry mutating one application cannot change the template or another
+  application.

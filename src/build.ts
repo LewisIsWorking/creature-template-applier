@@ -41,7 +41,7 @@ function abilityItem(template: CreatureTemplate, a: AbilitySpec): ItemSource {
       actions: { value: a.actions ?? null },
       category: a.category,
       traits: { value: [...a.traits] },
-      rules: a.rules ? a.rules.map((r) => ({ ...r })) : [],
+      rules: a.rules ? structuredClone(a.rules) : [],
     },
     flags: flags(template),
   };
@@ -78,7 +78,7 @@ export function buildTemplate(template: CreatureTemplate, facts: CreatureFacts, 
     system: {
       slug: `template-${template.id}`,
       description: { value: describe(template, result.byHand) },
-      rules: result.rules.map((r) => ({ ...r })),
+      rules: structuredClone(result.rules),
       duration: { value: -1, unit: 'unlimited', expiry: null, sustained: false },
       tokenIcon: { show: false },
       level: { value: facts.level },
@@ -86,7 +86,7 @@ export function buildTemplate(template: CreatureTemplate, facts: CreatureFacts, 
     },
     flags: flags(template),
   };
-  return { items: [effect, ...result.abilities.map((a) => abilityItem(template, a))], byHand: result.byHand };
+  return { items: [effect, ...result.abilities.map((a) => abilityItem(template, a))], byHand: [...result.byHand] };
 }
 
 /** The template ids already on a creature, read from its items' flags. */
