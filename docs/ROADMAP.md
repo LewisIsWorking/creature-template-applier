@@ -91,3 +91,5 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
 - [x] Guard built template items own their nested rule data and by-hand list,
   so Foundry mutating one application cannot change the template or another
   application.
+- [x] Guard every template result is structured-clone safe, so isolating built
+  rule data cannot fail at apply time.
