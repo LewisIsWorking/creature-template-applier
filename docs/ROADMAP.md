@@ -52,16 +52,16 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   opencode/modules/readme-install-guard ready; tick when its PR merges).
 - [x] Workflow jobs time out instead of hanging for hours (local branch
   opencode/modules/workflow-timeouts ready; tick when its PR merges).
-- [ ] Guard module.json against a wrong repository, a manifest or download
+- [x] Guard module.json against a wrong repository, a manifest or download
   URL off releases/latest, or a missing system entry (local branch
   opencode/modules/manifest-guard ready; tick when its PR merges).
-- [ ] Test the release stamp that rewrites version, manifest and download, so
+- [x] Test the release stamp that rewrites version, manifest and download, so
   a stray tag or a missing VERSION cannot ship (local branch
   opencode/modules/stamp-tests ready; tick when its PR merges).
-- [ ] Guard the packaging step: stamped before zipped, zip carries dist and
+- [x] Guard the packaging step: stamped before zipped, zip carries dist and
   lang, a re-run overwrites (local branch
   opencode/modules/release-workflow-tests ready; tick when its PR merges).
-- [ ] Prove the em-dash guard still catches escapes, so a narrowed escape or
+- [x] Prove the em-dash guard still catches escapes, so a narrowed escape or
   skip list cannot pass CI (local branch opencode/modules/emdash-guard-tests
   ready; tick when its PR merges).
 - [ ] Guard the verified-foundry bump's build selection, so a regex or sort
