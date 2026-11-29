@@ -77,5 +77,5 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   module.json and package.json.
 - [x] Guard the built dist contains the files module.json declares (esmodules),
   so a build output rename cannot ship a broken install.
-- [ ] Add an upstream-watch check (like invisi-rolls) that notices new Foundry,
+- [x] Add an upstream-watch check (like invisi-rolls) that notices new Foundry,
   PF2e or SF2e releases and records the last green live-check stack.
