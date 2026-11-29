@@ -8,13 +8,14 @@
  * never point it at a real game.
  */
 import { chromium, type Page } from 'playwright';
+import { summarizeLiveCheck, type LiveCheckResult } from '../src/live-check-result.ts';
 
 const URL = process.env['FOUNDRY_URL'] ?? 'http://localhost:30077';
 const PASSWORD = process.env['FOUNDRY_PASSWORD'] ?? '';
 const GM = process.env['FOUNDRY_GM'] ?? 'Gamemaster';
 const SLOW = { timeout: 600_000, polling: 1000 };
 
-const results: [string, boolean][] = [];
+const results: LiveCheckResult[] = [];
 const check = (name: string, ok: boolean, detail = '') => {
   results.push([name, ok]);
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  (${detail})` : ''}`);
@@ -488,6 +489,6 @@ await remove('mutant-cryptid');
 await page.evaluate(async (id) => (globalThis as any).game.actors.get(id).sheet.close(), actorId);
 
 await page.evaluate(async (id) => (globalThis as any).game.actors.get(id).delete(), actorId);
-const passed = results.filter(([, ok]) => ok).length;
-console.log(`\n${passed}/${results.length} passed`);
-process.exit(passed === results.length ? 0 : 1);
+const summary = summarizeLiveCheck(results);
+console.log(`\n${summary.passed}/${summary.total} passed`);
+process.exitCode = summary.exitCode;

@@ -83,3 +83,8 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   npm ci before build/test steps.
 - [ ] Guard package.json verify runs lint, typecheck, coverage and build in
   order, so a script reorder cannot skip a gate.
+- [ ] Guard the template catalog's IDs, names, sources, choices and pick IDs
+  stay unique and non-empty, so a duplicate or typo cannot make a template
+  unapplyable.
+- [x] Guard the live-check summary exits non-zero when any check fails, so a
+  red C99 or C98 run cannot be recorded as green.
