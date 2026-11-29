@@ -79,3 +79,5 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   so a build output rename cannot ship a broken install.
 - [x] Add an upstream-watch check (like invisi-rolls) that notices new Foundry,
   PF2e or SF2e releases and records the last green live-check stack.
+- [x] Guard CI and release workflows use the same Node major version and run
+  npm ci before build/test steps.
