@@ -2,4 +2,4 @@
 "creature-template-applier": patch
 ---
 
-Guard docs/upstream.json remains a valid checked baseline and document/guard the check:live and check:upstream commands so workflow drift is caught in CI.
+Guard docs/upstream.json baseline shape, README command docs, changeset config, upstream script wiring, and documented package scripts so release checks cannot drift unnoticed.

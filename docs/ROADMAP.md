@@ -102,3 +102,11 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   cannot hide upstream drift.
 - [x] Guard README documents the `check:live` and `check:upstream` commands, so
   the release-check workflow cannot drift from the scripts.
+- [x] Guard `.changeset/config.json` keeps `baseBranch` `main` and the GitHub
+  changelog repo, so releases cannot publish from the wrong branch.
+- [x] Guard `scripts/check-upstream.ts` is the command behind `check:upstream`
+  and reads `docs/upstream.json`, so the watch cannot drift from its baseline
+  file.
+- [x] Guard `package.json` exposes the documented lint/check scripts
+  (`lint:prose`, `check:upstream`, `check:live`), so workflow commands cannot
+  drift unnoticed.
