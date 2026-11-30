@@ -100,5 +100,5 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
 - [x] Guard `docs/upstream.json` is a valid checked baseline with an ISO
   `checked` date and foundry/pf2e/sf2e versions, so a malformed manual edit
   cannot hide upstream drift.
-- [ ] Guard README documents the `check:live` and `check:upstream` commands, so
+- [x] Guard README documents the `check:live` and `check:upstream` commands, so
   the release-check workflow cannot drift from the scripts.

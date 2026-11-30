@@ -80,7 +80,10 @@ npm ci
 npm run verify      # em-dash guard, typecheck, tests with coverage, build
 ```
 
+
 `npm run check:live` applies every template to an NPC in a running world and reads back what the
+
+`npm run check:upstream` checks foundryvtt.com and the PF2e/SF2e release tags against the last live-checked versions in `docs/upstream.json`.
 system made of it (see `scripts/live-check.ts`). It creates an NPC, so use a throwaway world.
 
 ## Licence
