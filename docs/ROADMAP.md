@@ -79,3 +79,26 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   so a build output rename cannot ship a broken install.
 - [x] Add an upstream-watch check (like invisi-rolls) that notices new Foundry,
   PF2e or SF2e releases and records the last green live-check stack.
+- [x] Guard CI and release workflows use the same Node major version and run
+  npm ci before build/test steps.
+- [x] Guard package.json verify runs lint, typecheck, coverage, build and the
+  dist-file check in order, so a script reorder cannot skip a gate.
+- [x] Guard the template catalog's IDs, names, sources, choices and pick IDs
+  stay unique and non-empty, so a duplicate or typo cannot make a template
+  unapplyable.
+- [x] Guard the live-check summary exits non-zero when any check fails, so a
+  red C99 or C98 run cannot be recorded as green.
+- [x] Guard built template items own their nested rule data and by-hand list,
+  so Foundry mutating one application cannot change the template or another
+  application.
+- [x] Guard every template result is structured-clone safe, so isolating built
+  rule data cannot fail at apply time.
+- [ ] Guard package.json exposes the documented check scripts (`check:upstream`,
+  `check:live`), so a script rename cannot strand the workflow.
+- [ ] Guard the live-check script imports `summarizeLiveCheck` and exits through
+  `summary.exitCode`, so a script edit cannot bypass the red-run guard.
+- [ ] Guard `docs/upstream.json` is a valid checked baseline with an ISO
+  `checked` date and foundry/pf2e/sf2e versions, so a malformed manual edit
+  cannot hide upstream drift.
+- [ ] Guard README documents the `check:live` and `check:upstream` commands, so
+  the release-check workflow cannot drift from the scripts.
