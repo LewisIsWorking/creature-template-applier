@@ -81,7 +81,7 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   PF2e or SF2e releases and records the last green live-check stack.
 - [x] Guard CI and release workflows use the same Node major version and run
   npm ci before build/test steps.
-- [ ] Guard package.json verify runs lint, typecheck, coverage and build in
+- [x] Guard package.json verify runs lint, typecheck, coverage and build in
   order, so a script reorder cannot skip a gate.
 - [x] Guard the template catalog's IDs, names, sources, choices and pick IDs
   stay unique and non-empty, so a duplicate or typo cannot make a template
