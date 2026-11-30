@@ -110,3 +110,9 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
 - [x] Guard `package.json` exposes the documented lint/check scripts
   (`lint:prose`, `check:upstream`, `check:live`), so workflow commands cannot
   drift unnoticed.
+- [x] Guard every GitHub workflow job declares `timeout-minutes`, so a stuck
+  job cannot hang CI indefinitely.
+- [x] Guard README points at `scripts/live-check.ts` for the live-check flow,
+  so the documented check entry point cannot drift.
+- [x] Guard `package.json` `verify` includes `node scripts/check-dist.ts`, so
+  dist integrity cannot be skipped by a script reorder.
