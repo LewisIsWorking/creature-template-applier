@@ -29,7 +29,7 @@ as covering both modules.
 
 Owner: Foundry Modules (Invisi-Rolls and Templates)
 
-- [ ] foundryvtt.com package listing (waiting on Lewis: the package page does
+- [ ] Guard `package.json` `prepack` validates `module.json` version match, so a release cannot ship a mismatched package and manifest.
   not exist yet (the URL 404s) and no FOUNDRY_RELEASE_TOKEN secret is set;
   create it with docs/PACKAGE-LISTING.md. Until then the release workflow warns
   and skips the publish step).
@@ -93,9 +93,10 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   application.
 - [x] Guard every template result is structured-clone safe, so isolating built
   rule data cannot fail at apply time.
-- [ ] Guard package.json exposes the documented check scripts (`check:upstream`,
+- [x] Guard `package.json` `prepack` validates `module.json` version match, so a release cannot ship a mismatched package and manifest.
+- [ ] Guard `scripts/` directory files match `package.json` scripts declaration, so a script rename cannot strand the workflow.
   `check:live`), so a script rename cannot strand the workflow.
-- [ ] Guard the live-check script imports `summarizeLiveCheck` and exits through
+- [ ] Guard `src/live-check-record.ts` documents the `LiveCheckRecord` interface and `stackReport` helper, so the baseline format cannot drift undetected.
   `summary.exitCode`, so a script edit cannot bypass the red-run guard.
 - [x] Guard `docs/upstream.json` is a valid checked baseline with an ISO
   `checked` date and foundry/pf2e/sf2e versions, so a malformed manual edit

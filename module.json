@@ -2,7 +2,7 @@
   "id": "creature-template-applier",
   "title": "PF2e/SF2e Creature Template Applier",
   "description": "Apply creature templates such as Skeleton, Zombie, Ghost and Vampire to an NPC with one click. Each template is an effect with rule elements plus its new abilities, so it stacks with Elite and Weak and comes off cleanly.",
-  "version": "0.0.0",
+  "version": "0.8.3",
   "authors": [
     {
       "name": "Lewis"
