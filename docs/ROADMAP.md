@@ -93,9 +93,9 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   application.
 - [x] Guard every template result is structured-clone safe, so isolating built
   rule data cannot fail at apply time.
-- [ ] Guard package.json exposes the documented check scripts (`check:upstream`,
+- [x] Guard package.json exposes the documented check scripts (`check:upstream`,
   `check:live`), so a script rename cannot strand the workflow.
-- [ ] Guard the live-check script imports `summarizeLiveCheck` and exits through
+- [x] Guard the live-check script imports `summarizeLiveCheck` and exits through
   `summary.exitCode`, so a script edit cannot bypass the red-run guard.
 - [ ] Guard `docs/upstream.json` is a valid checked baseline with an ISO
   `checked` date and foundry/pf2e/sf2e versions, so a malformed manual edit
