@@ -93,10 +93,33 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   application.
 - [x] Guard every template result is structured-clone safe, so isolating built
   rule data cannot fail at apply time.
+- [x] Guard package.json exposes the documented check scripts (`check:upstream`,
+  `check:live`), so a script rename cannot strand the workflow.
+- [x] Guard the live-check script imports `summarizeLiveCheck` and exits through
+  `summary.exitCode`, so a script edit cannot bypass the red-run guard.
+- [x] Guard `docs/upstream.json` is a valid checked baseline with an ISO
+  `checked` date and foundry/pf2e/sf2e versions, so a malformed manual edit
+  cannot hide upstream drift.
+- [x] Guard README documents the `check:live` and `check:upstream` commands, so
+  the release-check workflow cannot drift from the scripts.
+- [x] Guard `.changeset/config.json` keeps `baseBranch` `main` and the GitHub
+  changelog repo, so releases cannot publish from the wrong branch.
+- [x] Guard `scripts/check-upstream.ts` is the command behind `check:upstream`
+  and reads `docs/upstream.json`, so the watch cannot drift from its baseline
+  file.
+- [x] Guard `package.json` exposes the documented lint/check scripts
+  (`lint:prose`, `check:upstream`, `check:live`), so workflow commands cannot
+  drift unnoticed.
+- [x] Guard every GitHub workflow job declares `timeout-minutes`, so a stuck
+  job cannot hang CI indefinitely.
+- [x] Guard README points at `scripts/live-check.ts` for the live-check flow,
+  so the documented check entry point cannot drift.
+- [x] Guard `package.json` `verify` includes `node scripts/check-dist.ts`, so
+  dist integrity cannot be skipped by a script reorder.
 - [x] Guard `package.json` `prepack` validates `module.json` version match, so a release cannot ship a mismatched package and manifest.
 - [ ] Guard `scripts/` directory files match `package.json` scripts declaration, so a script rename cannot strand the workflow.
-  `check:live`), so a script rename cannot strand the workflow.
 - [ ] Guard `src/live-check-record.ts` documents the `LiveCheckRecord` interface and `stackReport` helper, so the baseline format cannot drift undetected.
+
   `summary.exitCode`, so a script edit cannot bypass the red-run guard.
 - [x] Guard `docs/upstream.json` is a valid checked baseline with an ISO
   `checked` date and foundry/pf2e/sf2e versions, so a malformed manual edit

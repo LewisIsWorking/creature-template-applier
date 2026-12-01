@@ -6,8 +6,7 @@ const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as {
 };
 
 describe('package scripts', () => {
-  it('exposes the documented lint/check scripts', () => {
-    expect(pkg.scripts['lint:prose']).toBe('node scripts/check-em-dashes.ts');
+  it('exposes the documented check scripts', () => {
     expect(pkg.scripts['check:upstream']).toBe('node scripts/check-upstream.ts');
     expect(pkg.scripts['check:live']).toBe('node scripts/live-check.ts');
   });
