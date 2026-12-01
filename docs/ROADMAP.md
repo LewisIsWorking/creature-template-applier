@@ -59,6 +59,11 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
 - [x] Guard `.github/workflows/release.yml` declares `workflow_dispatch`, keeps `concurrency.cancel-in-progress: false`, and has top-level `permissions: contents: read`.
 - [x] Guard `.github/workflows/upstream-watch.yml` declares `schedule` and `workflow_dispatch` triggers, so the upstream watch cannot be silently disabled.
 - [x] Guard `scripts/check-dist.ts` exists and fails when declared esmodules are missing, so dist integrity checks cannot silently pass.
+- [x] Guard `tsconfig.json` sets `noEmit: true`, so typecheck cannot accidentally write output.
+- [x] Guard `vite.config.ts` sets `minify: false` and `target: "es2022"`, so build output stays readable and compatible.
+- [x] Guard `package.json` `repository.type` is `git` and `repository.url` points at the CTA repo.
+- [x] Guard `README.md` has a `## Development` section that mentions `npm run verify`.
+- [x] Guard `.github/workflows/release.yml` runs `npm ci` before build and packaging steps.
 - [ ] foundryvtt.com package listing (waiting on Lewis: the package page does
   not exist yet (the URL 404s) and no FOUNDRY_RELEASE_TOKEN secret is set;
   create it with docs/PACKAGE-LISTING.md. Until then the release workflow warns
