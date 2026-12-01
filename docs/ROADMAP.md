@@ -29,14 +29,18 @@ as covering both modules.
 
 Owner: Foundry Modules (Invisi-Rolls and Templates)
 
-- [ ] Guard `LICENSE` exists and is non-empty, so the module cannot ship without its license text.
-- [ ] Guard `lang/en.json` parses and every value is a non-empty string, so a blank translation cannot ship.
-- [ ] Guard `docs/PACKAGE-LISTING.md` exists and records the foundryvtt.com package page, so the listing record cannot disappear silently.
-- [ ] Guard `docs/LIVE-CHECK.md` exists and mentions `scripts/live-check.ts`, so the live-check procedure cannot drift undocumented.
-- [ ] Guard no test file commits `.only` or `.skip` on `describe`/`it`/`test`, so CI cannot silently miss tests.
-- [ ] Guard `module.json` `manifest` and `download` use the `/releases/latest/download/` asset names the release workflow uploads.
-- [ ] Guard `README.md` contains a `## Licence` section and names MIT, so the licence cannot be dropped from the docs.
-- [ ] Guard `docs/LIVE-CHECK.md` mentions `docs/upstream.json`, so the live-check baseline record has a documented home.
+- [x] Guard `LICENSE` exists and is non-empty, so the module cannot ship without its license text.
+- [x] Guard `lang/en.json` parses and every value is a non-empty string, so a blank translation cannot ship.
+- [x] Guard `docs/PACKAGE-LISTING.md` exists and records the foundryvtt.com package page, so the listing record cannot disappear silently.
+- [x] Guard `docs/LIVE-CHECK.md` exists and mentions `scripts/live-check.ts`, so the live-check procedure cannot drift undocumented.
+- [x] Guard no test file commits `.only` or `.skip` on `describe`/`it`/`test`, so CI cannot silently miss tests.
+- [x] Guard `module.json` `manifest` and `download` use the `/releases/latest/download/` asset names the release workflow uploads.
+- [x] Guard `README.md` contains a `## Licence` section and names MIT, so the licence cannot be dropped from the docs.
+- [x] Guard `docs/LIVE-CHECK.md` mentions `docs/upstream.json`, so the live-check baseline record has a documented home.
+- [x] Guard `CHANGELOG.md` exists and starts with a `# ` heading, so release notes have a home.
+- [x] Guard `tsconfig.json` keeps `strict: true`, so type safety cannot be relaxed silently.
+- [x] Guard `.github/workflows/ci.yml` runs `npm run verify`, so CI cannot skip the full gate.
+- [x] Guard `vite.config.ts` builds `src/main.ts` to `dist/creature-template-applier.js`, so the build output cannot drift from the manifest.
 - [ ] foundryvtt.com package listing (waiting on Lewis: the package page does
   not exist yet (the URL 404s) and no FOUNDRY_RELEASE_TOKEN secret is set;
   create it with docs/PACKAGE-LISTING.md. Until then the release workflow warns
