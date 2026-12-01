@@ -53,6 +53,21 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
 - [x] Guard `package.json` `engines.node` is `>=22`, so the declared runtime cannot drift from CI.
 - [x] Guard `vite.config.ts` enables `sourcemap: true`, so build output keeps readable stack traces.
 - [x] Guard `tsconfig.json` `include` lists `src`, `tests`, and `scripts`, so typecheck cannot silently skip them.
+- [x] Guard `docs/ROADMAP.md` keeps an Owner line and a `## Tracker` section, so the roadmap structure cannot drift.
+- [x] Guard `.gitignore` ignores `coverage/`, `module.zip`, and `*.log`, so generated artifacts stay out of git.
+- [x] Guard `package-lock.json` exists and records the package name, so npm ci stays reproducible.
+- [x] Guard `.github/workflows/release.yml` declares `workflow_dispatch`, keeps `concurrency.cancel-in-progress: false`, and has top-level `permissions: contents: read`.
+- [x] Guard `.github/workflows/upstream-watch.yml` declares `schedule` and `workflow_dispatch` triggers, so the upstream watch cannot be silently disabled.
+- [x] Guard `scripts/check-dist.ts` exists and fails when declared esmodules are missing, so dist integrity checks cannot silently pass.
+- [x] Guard `tsconfig.json` sets `noEmit: true`, so typecheck cannot accidentally write output.
+- [x] Guard `vite.config.ts` sets `minify: false` and `target: "es2022"`, so build output stays readable and compatible.
+- [x] Guard `package.json` `repository.type` is `git` and `repository.url` points at the CTA repo.
+- [x] Guard `README.md` has a `## Development` section that mentions `npm run verify`.
+- [x] Guard `.github/workflows/release.yml` runs `npm ci` before build and packaging steps.
+- [x] Guard `package.json` exposes `changeset`, `changeset:version`, and `changeset:tag` scripts, so release versioning cannot drift.
+- [x] Guard `.github/workflows/upstream-watch.yml` declares `permissions` with `contents: read` and `issues: write`.
+- [x] Guard `.github/workflows/ci.yml` triggers on `pull_request` and pushes to `main`.
+- [x] Guard `module.json` has no `packs` field, so the manifest does not advertise missing compendia.
 - [ ] foundryvtt.com package listing (waiting on Lewis: the package page does
   not exist yet (the URL 404s) and no FOUNDRY_RELEASE_TOKEN secret is set;
   create it with docs/PACKAGE-LISTING.md. Until then the release workflow warns
