@@ -41,6 +41,10 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
 - [x] Guard `tsconfig.json` keeps `strict: true`, so type safety cannot be relaxed silently.
 - [x] Guard `.github/workflows/ci.yml` runs `npm run verify`, so CI cannot skip the full gate.
 - [x] Guard `vite.config.ts` builds `src/main.ts` to `dist/creature-template-applier.js`, so the build output cannot drift from the manifest.
+- [x] Guard `package.json` declares `"private": true`, `"type": "module"`, and `"license": "MIT"`.
+- [x] Guard `.gitignore` ignores `node_modules` and `dist`, so build artifacts and deps stay out of git.
+- [x] Guard `.github/workflows/ci.yml` declares `permissions: contents: read`, so CI keeps least privilege.
+- [x] Guard `module.json` has no legacy `scripts` field, so Foundry loads only the declared esmodules.
 - [ ] foundryvtt.com package listing (waiting on Lewis: the package page does
   not exist yet (the URL 404s) and no FOUNDRY_RELEASE_TOKEN secret is set;
   create it with docs/PACKAGE-LISTING.md. Until then the release workflow warns
