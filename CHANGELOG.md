@@ -1,5 +1,19 @@
 # creature-template-applier
 
+## 0.8.4
+
+### Patch Changes
+
+- [#34](https://github.com/LewisIsWorking/creature-template-applier/pull/34) [`41d643b`](https://github.com/LewisIsWorking/creature-template-applier/commit/41d643bbda815adbdda188185cf294e0153028c4) Thanks [@LewisIsWorking](https://github.com/LewisIsWorking)! - Failure-proof the daily Foundry check: the releases page fetch now times out after 30 s instead of hanging the workflow.
+
+- [#37](https://github.com/LewisIsWorking/creature-template-applier/pull/37) [`1014c37`](https://github.com/LewisIsWorking/creature-template-applier/commit/1014c3797e0e697b86b9d9a4d3e7c932b7314f09) Thanks [@LewisIsWorking](https://github.com/LewisIsWorking)! - Add release-check guards for live-check exit status, workflow Node/install order, verify script order, template catalog integrity, and template clone/build isolation. Built template items now own their nested rule data so one application cannot mutate another.
+
+- [#33](https://github.com/LewisIsWorking/creature-template-applier/pull/33) [`9672a8b`](https://github.com/LewisIsWorking/creature-template-applier/commit/9672a8ba04fb04bdda9d367d5e9bf5d204d3c71e) Thanks [@LewisIsWorking](https://github.com/LewisIsWorking)! - The foundryvtt.com publish step warns and skips when FOUNDRY_RELEASE_TOKEN is missing, instead of failing the release that already shipped.
+
+- [#38](https://github.com/LewisIsWorking/creature-template-applier/pull/38) [`f086d71`](https://github.com/LewisIsWorking/creature-template-applier/commit/f086d710558c68566aa02a702aa8b98e20314fe7) Thanks [@LewisIsWorking](https://github.com/LewisIsWorking)! - Expose `check:upstream` in package scripts and guard documented check-script and live-check exit surfaces so workflow commands cannot drift unnoticed.
+
+- [#39](https://github.com/LewisIsWorking/creature-template-applier/pull/39) [`3112038`](https://github.com/LewisIsWorking/creature-template-applier/commit/3112038d4b3d4ba44496f0de80518dc482948456) Thanks [@LewisIsWorking](https://github.com/LewisIsWorking)! - Guard docs/upstream.json baseline shape, README command docs, changeset config, upstream script wiring, and documented package scripts so release checks cannot drift unnoticed.
+
 ## 0.8.3
 
 ### Patch Changes
