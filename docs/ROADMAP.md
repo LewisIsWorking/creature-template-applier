@@ -116,7 +116,7 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   so the documented check entry point cannot drift.
 - [x] Guard `package.json` `verify` includes `node scripts/check-dist.ts`, so
   dist integrity cannot be skipped by a script reorder.
-- [x] Guard `package.json` `prepack` validates `module.json` version match, so a release cannot ship a mismatched package and manifest.
+- [x] Guard `module.json` stays the `0.0.0` placeholder and `release.yml` runs `scripts/stamp-manifest.ts` before packaging, so the release stamp cannot drift.
 - [x] Guard `scripts/` directory files match `package.json` scripts declaration, so a script rename cannot strand the workflow.
 - [x] Guard `src/live-check-result.ts` exports `summarizeLiveCheck`, `LiveCheckResult`, and `LiveCheckSummary`, so the live-check contract cannot drift silently.
 
