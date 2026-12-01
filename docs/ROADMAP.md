@@ -64,6 +64,10 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
 - [x] Guard `package.json` `repository.type` is `git` and `repository.url` points at the CTA repo.
 - [x] Guard `README.md` has a `## Development` section that mentions `npm run verify`.
 - [x] Guard `.github/workflows/release.yml` runs `npm ci` before build and packaging steps.
+- [x] Guard `package.json` exposes `changeset`, `changeset:version`, and `changeset:tag` scripts, so release versioning cannot drift.
+- [x] Guard `.github/workflows/upstream-watch.yml` declares `permissions` with `contents: read` and `issues: write`.
+- [x] Guard `.github/workflows/ci.yml` triggers on `pull_request` and pushes to `main`.
+- [x] Guard `module.json` has no `packs` field, so the manifest does not advertise missing compendia.
 - [ ] foundryvtt.com package listing (waiting on Lewis: the package page does
   not exist yet (the URL 404s) and no FOUNDRY_RELEASE_TOKEN secret is set;
   create it with docs/PACKAGE-LISTING.md. Until then the release workflow warns
