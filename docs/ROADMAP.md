@@ -45,6 +45,10 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
 - [x] Guard `.gitignore` ignores `node_modules` and `dist`, so build artifacts and deps stay out of git.
 - [x] Guard `.github/workflows/ci.yml` declares `permissions: contents: read`, so CI keeps least privilege.
 - [x] Guard `module.json` has no legacy `scripts` field, so Foundry loads only the declared esmodules.
+- [x] Guard `scripts/check-em-dashes.ts` exists and `package.json` `lint:prose` runs it, so the em-dash gate cannot be dropped.
+- [x] Guard `package.json` `engines.node` is `>=22`, so the declared runtime cannot drift from CI.
+- [x] Guard `vite.config.ts` enables `sourcemap: true`, so build output keeps readable stack traces.
+- [x] Guard `tsconfig.json` `include` lists `src`, `tests`, and `scripts`, so typecheck cannot silently skip them.
 - [ ] foundryvtt.com package listing (waiting on Lewis: the package page does
   not exist yet (the URL 404s) and no FOUNDRY_RELEASE_TOKEN secret is set;
   create it with docs/PACKAGE-LISTING.md. Until then the release workflow warns
