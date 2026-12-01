@@ -29,7 +29,11 @@ as covering both modules.
 
 Owner: Foundry Modules (Invisi-Rolls and Templates)
 
-- [ ] Guard `package.json` `prepack` validates `module.json` version match, so a release cannot ship a mismatched package and manifest.
+- [ ] Guard `LICENSE` exists and is non-empty, so the module cannot ship without its license text.
+- [ ] Guard `lang/en.json` parses and every value is a non-empty string, so a blank translation cannot ship.
+- [ ] Guard `docs/PACKAGE-LISTING.md` exists and records the foundryvtt.com package page, so the listing record cannot disappear silently.
+- [ ] Guard `docs/LIVE-CHECK.md` exists and mentions `scripts/live-check.ts`, so the live-check procedure cannot drift undocumented.
+- [ ] foundryvtt.com package listing (waiting on Lewis: the package page does
   not exist yet (the URL 404s) and no FOUNDRY_RELEASE_TOKEN secret is set;
   create it with docs/PACKAGE-LISTING.md. Until then the release workflow warns
   and skips the publish step).
