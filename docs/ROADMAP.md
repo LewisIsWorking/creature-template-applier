@@ -29,6 +29,30 @@ as covering both modules.
 
 Owner: Foundry Modules (Invisi-Rolls and Templates)
 
+- [x] Guard `LICENSE` exists and is non-empty, so the module cannot ship without its license text.
+- [x] Guard `lang/en.json` parses and every value is a non-empty string, so a blank translation cannot ship.
+- [x] Guard `docs/PACKAGE-LISTING.md` exists and records the foundryvtt.com package page, so the listing record cannot disappear silently.
+- [x] Guard `docs/LIVE-CHECK.md` exists and mentions `scripts/live-check.ts`, so the live-check procedure cannot drift undocumented.
+- [x] Guard no test file commits `.only` or `.skip` on `describe`/`it`/`test`, so CI cannot silently miss tests.
+- [x] Guard `module.json` `manifest` and `download` use the `/releases/latest/download/` asset names the release workflow uploads.
+- [x] Guard `README.md` contains a `## Licence` section and names MIT, so the licence cannot be dropped from the docs.
+- [x] Guard `docs/LIVE-CHECK.md` mentions `docs/upstream.json`, so the live-check baseline record has a documented home.
+- [x] Guard `CHANGELOG.md` exists and starts with a `# ` heading, so release notes have a home.
+- [x] Guard `tsconfig.json` keeps `strict: true`, so type safety cannot be relaxed silently.
+- [x] Guard `.github/workflows/ci.yml` runs `npm run verify`, so CI cannot skip the full gate.
+- [x] Guard `vite.config.ts` builds `src/main.ts` to `dist/creature-template-applier.js`, so the build output cannot drift from the manifest.
+- [x] Guard `package.json` declares `"private": true`, `"type": "module"`, and `"license": "MIT"`.
+- [x] Guard `.gitignore` ignores `node_modules` and `dist`, so build artifacts and deps stay out of git.
+- [x] Guard `.github/workflows/ci.yml` declares `permissions: contents: read`, so CI keeps least privilege.
+- [x] Guard `module.json` has no legacy `scripts` field, so Foundry loads only the declared esmodules.
+- [x] Guard `scripts/check-em-dashes.ts` exists and `package.json` `lint:prose` runs it, so the em-dash gate cannot be dropped.
+- [x] Guard `package.json` `engines.node` is `>=22`, so the declared runtime cannot drift from CI.
+- [x] Guard `vite.config.ts` enables `sourcemap: true`, so build output keeps readable stack traces.
+- [x] Guard `tsconfig.json` `include` lists `src`, `tests`, and `scripts`, so typecheck cannot silently skip them.
+- [x] Guard `scripts/check-em-dashes.ts` exists and `package.json` `lint:prose` runs it, so the em-dash gate cannot be dropped.
+- [x] Guard `package.json` `engines.node` is `>=22`, so the declared runtime cannot drift from CI.
+- [x] Guard `vite.config.ts` enables `sourcemap: true`, so build output keeps readable stack traces.
+- [x] Guard `tsconfig.json` `include` lists `src`, `tests`, and `scripts`, so typecheck cannot silently skip them.
 - [ ] foundryvtt.com package listing (waiting on Lewis: the package page does
   not exist yet (the URL 404s) and no FOUNDRY_RELEASE_TOKEN secret is set;
   create it with docs/PACKAGE-LISTING.md. Until then the release workflow warns
@@ -97,8 +121,46 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   `check:live`), so a script rename cannot strand the workflow.
 - [x] Guard the live-check script imports `summarizeLiveCheck` and exits through
   `summary.exitCode`, so a script edit cannot bypass the red-run guard.
-- [ ] Guard `docs/upstream.json` is a valid checked baseline with an ISO
+- [x] Guard `docs/upstream.json` is a valid checked baseline with an ISO
   `checked` date and foundry/pf2e/sf2e versions, so a malformed manual edit
   cannot hide upstream drift.
-- [ ] Guard README documents the `check:live` and `check:upstream` commands, so
+- [x] Guard README documents the `check:live` and `check:upstream` commands, so
   the release-check workflow cannot drift from the scripts.
+- [x] Guard `.changeset/config.json` keeps `baseBranch` `main` and the GitHub
+  changelog repo, so releases cannot publish from the wrong branch.
+- [x] Guard `scripts/check-upstream.ts` is the command behind `check:upstream`
+  and reads `docs/upstream.json`, so the watch cannot drift from its baseline
+  file.
+- [x] Guard `package.json` exposes the documented lint/check scripts
+  (`lint:prose`, `check:upstream`, `check:live`), so workflow commands cannot
+  drift unnoticed.
+- [x] Guard every GitHub workflow job declares `timeout-minutes`, so a stuck
+  job cannot hang CI indefinitely.
+- [x] Guard README points at `scripts/live-check.ts` for the live-check flow,
+  so the documented check entry point cannot drift.
+- [x] Guard `package.json` `verify` includes `node scripts/check-dist.ts`, so
+  dist integrity cannot be skipped by a script reorder.
+- [x] Guard `module.json` stays the `0.0.0` placeholder and `release.yml` runs `scripts/stamp-manifest.ts` before packaging, so the release stamp cannot drift.
+- [x] Guard `scripts/` directory files match `package.json` scripts declaration, so a script rename cannot strand the workflow.
+- [x] Guard `src/live-check-result.ts` exports `summarizeLiveCheck`, `LiveCheckResult`, and `LiveCheckSummary`, so the live-check contract cannot drift silently.
+
+  `summary.exitCode`, so a script edit cannot bypass the red-run guard.
+- [x] Guard `docs/upstream.json` is a valid checked baseline with an ISO
+  `checked` date and foundry/pf2e/sf2e versions, so a malformed manual edit
+  cannot hide upstream drift.
+- [x] Guard README documents the `check:live` and `check:upstream` commands, so
+  the release-check workflow cannot drift from the scripts.
+- [x] Guard `.changeset/config.json` keeps `baseBranch` `main` and the GitHub
+  changelog repo, so releases cannot publish from the wrong branch.
+- [x] Guard `scripts/check-upstream.ts` is the command behind `check:upstream`
+  and reads `docs/upstream.json`, so the watch cannot drift from its baseline
+  file.
+- [x] Guard `package.json` exposes the documented lint/check scripts
+  (`lint:prose`, `check:upstream`, `check:live`), so workflow commands cannot
+  drift unnoticed.
+- [x] Guard every GitHub workflow job declares `timeout-minutes`, so a stuck
+  job cannot hang CI indefinitely.
+- [x] Guard README points at `scripts/live-check.ts` for the live-check flow,
+  so the documented check entry point cannot drift.
+- [x] Guard `package.json` `verify` includes `node scripts/check-dist.ts`, so
+  dist integrity cannot be skipped by a script reorder.
