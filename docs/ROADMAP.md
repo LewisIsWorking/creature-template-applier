@@ -156,6 +156,10 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
 - [x] Guard `package.json` `verify` includes `node scripts/check-dist.ts`, so
   dist integrity cannot be skipped by a script reorder.
 - [x] Guard `module.json` stays the `0.0.0` placeholder and `release.yml` runs `scripts/stamp-manifest.ts` before packaging, so the release stamp cannot drift.
+- [x] Cross-check `module.json` `compatibility.verified` against `docs/upstream.json` (the live-check baseline), so a release bump without a green live check cannot advertise an untested Foundry.
+- [ ] Live check: cover the SF2e Claw/Tethered attack-roll path in the Dice So Nice checks when the system ships changes.
+- [ ] Live check: exercise an Invisi held card across a world reload in the C99 and C98 runs.
+- [ ] Release: keep the README install snippet's release channel in step with module.json once a release token exists.
 - [x] Guard `scripts/` directory files match `package.json` scripts declaration, so a script rename cannot strand the workflow.
 - [x] Guard `src/live-check-result.ts` exports `summarizeLiveCheck`, `LiveCheckResult`, and `LiveCheckSummary`, so the live-check contract cannot drift silently.
 
