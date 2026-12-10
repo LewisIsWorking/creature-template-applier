@@ -224,16 +224,19 @@ const ELEMENTAL: readonly CreatureTemplate[] = [
     name: 'Earth',
     page: 91,
     summary: 'Earth trait, Petran, tremorsense and a burrow Speed.',
-    build: (facts) => ({
-      rules: [
-        traits('earth'),
-        ...language(facts, 'petran'),
-        { key: 'Sense', selector: 'tremorsense', acuity: 'imprecise', range: 60 },
-        speed('burrow', facts.level >= 8 ? 40 : 20),
-      ],
-      abilities: [],
-      byHand: [spells('earth')],
-    }),
+    build: (facts) => {
+      const burrow = facts.level >= 8 ? 40 : 20;
+      return {
+        rules: [
+          traits('earth'),
+          ...language(facts, 'petran'),
+          { key: 'Sense', selector: 'tremorsense', acuity: 'imprecise', range: 60 },
+          ...((facts.speeds.burrow ?? 0) < burrow ? [speed('burrow', burrow)] : []),
+        ],
+        abilities: [],
+        byHand: [spells('earth')],
+      };
+    },
   }),
   element({
     id: 'fire',

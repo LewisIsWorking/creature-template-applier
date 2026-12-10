@@ -201,6 +201,8 @@ describe('elemental templates', () => {
     expect(keyed(rulesOf('earth'), 'Sense')).toEqual([{ key: 'Sense', selector: 'tremorsense', acuity: 'imprecise', range: 60 }]);
     expect(speeds(rulesOf('earth', facts({ level: 7 })))).toEqual([['burrow', 20]]);
     expect(speeds(rulesOf('earth', facts({ level: 8 })))).toEqual([['burrow', 40]]);
+    expect(speeds(rulesOf('earth', facts({ level: 8, speeds: { land: 25, burrow: 50 }, highestSpeed: 50 })))).toEqual([]);
+    expect(speeds(rulesOf('earth', facts({ level: 8, speeds: { land: 25, burrow: 10 }, highestSpeed: 25 })))).toEqual([['burrow', 40]]);
   });
 
   it('Fire: fire immunity, Strikes by hand', () => {
