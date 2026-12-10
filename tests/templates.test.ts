@@ -112,7 +112,7 @@ describe('templates', () => {
     expect(findTemplate('zombie')!.build(facts(), {}).byHand).toEqual([]);
     const noSlowed = findTemplate('zombie')!.build(facts({ slowedUuid: null }), {});
     expect(keyed(noSlowed.rules, 'GrantItem')).toHaveLength(0);
-    expect(noSlowed.byHand).toEqual(['Give it the slowed 1 condition.']);
+    expect(noSlowed.byHand).toEqual(['Give it the slowed 1 condition (Compendium condition "Slowed").']);
   });
 
   it('Ghost and Shadow: weaknesses 3/5/10/15, precision immunity, and a fly Speed if they lack one', () => {

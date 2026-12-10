@@ -813,7 +813,7 @@ export const TEMPLATES: readonly CreatureTemplate[] = [
             description: "<p>The creature is permanently slowed 1 and can't use reactions.</p>",
           },
         ],
-        byHand: facts.slowedUuid ? [] : ['Give it the slowed 1 condition.'],
+        byHand: facts.slowedUuid ? [] : ['Give it the slowed 1 condition (Compendium condition "Slowed").'],
       };
     },
   },

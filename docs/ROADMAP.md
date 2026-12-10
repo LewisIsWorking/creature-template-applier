@@ -179,3 +179,6 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   so the documented check entry point cannot drift.
 - [x] Guard `package.json` `verify` includes `node scripts/check-dist.ts`, so
   dist integrity cannot be skipped by a script reorder.
+- [x] Zombie without a slowed UUID: name the Compendium slowed condition to grant in the by-hand step, so the GM does not have to look it up.
+- [x] Apply dialog: show all-applied state and confirm removal-only submit.
+- [x] Apply dialog: report removed template item count when removing.
