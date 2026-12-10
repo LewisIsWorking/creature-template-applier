@@ -101,16 +101,15 @@ async function openDialog(actor: any): Promise<void> {
     rejectClose: false,
   });
   if (!data) return;
-  let removedAny = false;
+  let removed = 0;
   for (const [key, value] of Object.entries(data)) {
     if (key.startsWith('remove.') && value === true) {
-      await remove(actor, key.slice('remove.'.length));
-      removedAny = true;
+      removed += await remove(actor, key.slice('remove.'.length));
     }
   }
   const id = String(data['template'] ?? '');
   if (!id) {
-    if (removedAny) ui.notifications.info(`Updated templates on ${actor.name}.`);
+    if (removed > 0) ui.notifications.info(`Removed ${removed} template item${removed === 1 ? '' : 's'} from ${actor.name}.`);
     return;
   }
   const template = findTemplate(id);
