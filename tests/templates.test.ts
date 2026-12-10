@@ -126,6 +126,9 @@ describe('templates', () => {
       const flier = findTemplate(id)!.build(facts({ canFly: true }), {});
       expect(keyed(flier.rules, 'BaseSpeed')).toHaveLength(0);
       expect(flier.byHand.some((s) => s.includes('other Speeds'))).toBe(false);
+      const motionless = findTemplate(id)!.build(facts({ canFly: false, highestSpeed: 0, speeds: {} }), {});
+      expect(keyed(motionless.rules, 'BaseSpeed')).toHaveLength(0);
+      expect(motionless.byHand.some((s) => s.includes('no Speed to base flight on'))).toBe(true);
     }
     expect(addedTraits(rulesOf('ghost'))).toEqual(['ghost', 'spirit', 'undead']);
     expect(findTemplate('shadow')!.build(facts(), {}).byHand).toContain('Set its Stealth modifier to +12 (its highest skill modifier).');

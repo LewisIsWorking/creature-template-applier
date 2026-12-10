@@ -149,6 +149,12 @@ const undeadBasics = (): Rule[] => [darkvision, voidHealing];
 /** A creature with no fly Speed gets one at its highest Speed (Ghost, Shadow). */
 function flight(facts: CreatureFacts): { rules: Rule[]; byHand: string[] } {
   if (facts.canFly) return { rules: [], byHand: [] };
+  if (facts.highestSpeed <= 0) {
+    return {
+      rules: [],
+      byHand: ['It has no Speed to base flight on: give it a fly Speed and remove its other Speeds.'],
+    };
+  }
   return {
     rules: [{ key: 'BaseSpeed', selector: 'fly', value: facts.highestSpeed }],
     byHand: ['Remove its other Speeds: the template leaves it only the fly Speed.'],
