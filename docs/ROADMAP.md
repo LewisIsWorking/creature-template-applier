@@ -157,7 +157,7 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   dist integrity cannot be skipped by a script reorder.
 - [x] Guard `module.json` stays the `0.0.0` placeholder and `release.yml` runs `scripts/stamp-manifest.ts` before packaging, so the release stamp cannot drift.
 - [x] Fix Ghost/Shadow flight when the creature has no Speed: leave the fly Speed off and tell the GM by hand instead of adding fly 0.
-- [ ] Water elemental swim: never lower an existing faster swim Speed when the template swim is added.
+- [x] Water elemental swim: never lower an existing faster swim Speed when the template swim is added.
 - [ ] Earth burrow: never lower an existing faster burrow Speed when the template burrow is added.
 - [ ] Audit the remaining fixed Speed grants (Air fly, Merfolk swim, Lizardfolk swim, Athamaru swim) against existing faster Speeds.
 - [ ] Apply dialog: disable Apply with no template chosen and surface already-applied templates, so the API duplicate-template throw stays unreachable from the dialog.

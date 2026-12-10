@@ -224,6 +224,8 @@ describe('elemental templates', () => {
     expect(addedTraits(rulesOf('water', facts(), { aquatic: true }))).toEqual(['water', 'aquatic']);
     expect(speeds(rulesOf('water', facts({ level: 7 })))).toEqual([['swim', 25]]);
     expect(speeds(rulesOf('water', facts({ level: 8 })))).toEqual([['swim', 40]]);
+    expect(speeds(rulesOf('water', facts({ level: 8, speeds: { land: 25, swim: 50 }, highestSpeed: 50 })))).toEqual([]);
+    expect(speeds(rulesOf('water', facts({ level: 8, speeds: { land: 25, swim: 10 }, highestSpeed: 25 })))).toEqual([['swim', 40]]);
   });
 
   it('Wood: HP up 10/20/40/60, weak to fire and axes, plant optional', () => {

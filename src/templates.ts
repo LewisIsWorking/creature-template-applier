@@ -274,17 +274,20 @@ const ELEMENTAL: readonly CreatureTemplate[] = [
     page: 169,
     choices: ['aquatic'],
     summary: 'Water trait, Thalassic and a swim Speed; amphibious or aquatic; fewer Hit Points; resists fire.',
-    build: (facts, { aquatic = false }) => ({
-      rules: [
-        traits('water', aquatic ? 'aquatic' : 'amphibious'),
-        ...language(facts, 'thalassic'),
-        hp('water', elementSteps([-6, -10, -20, -30])),
-        resistance('fire', byLevel(elementSteps([3, 5, 10, 15]))),
-        speed('swim', facts.level >= 8 ? 40 : 25),
-      ],
-      abilities: [],
-      byHand: [spells('water')],
-    }),
+    build: (facts, { aquatic = false }) => {
+      const swim = facts.level >= 8 ? 40 : 25;
+      return {
+        rules: [
+          traits('water', aquatic ? 'aquatic' : 'amphibious'),
+          ...language(facts, 'thalassic'),
+          hp('water', elementSteps([-6, -10, -20, -30])),
+          resistance('fire', byLevel(elementSteps([3, 5, 10, 15]))),
+          ...((facts.speeds.swim ?? 0) < swim ? [speed('swim', swim)] : []),
+        ],
+        abilities: [],
+        byHand: [spells('water')],
+      };
+    },
   }),
   element({
     id: 'wood',
