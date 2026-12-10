@@ -159,7 +159,7 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
 - [x] Fix Ghost/Shadow flight when the creature has no Speed: leave the fly Speed off and tell the GM by hand instead of adding fly 0.
 - [x] Water elemental swim: never lower an existing faster swim Speed when the template swim is added.
 - [x] Earth burrow: never lower an existing faster burrow Speed when the template burrow is added.
-- [ ] Audit the remaining fixed Speed grants (Air fly, Merfolk swim, Lizardfolk swim, Athamaru swim) against existing faster Speeds.
+- [x] Audit fixed Speed grants (Air fly, Merfolk swim, Lizardfolk swim, Athamaru swim): do not lower existing faster Speeds.
 - [ ] Apply dialog: disable Apply with no template chosen and surface already-applied templates, so the API duplicate-template throw stays unreachable from the dialog.
 - [ ] Zombie without a slowed UUID: name the Compendium slowed condition to grant in the by-hand step, so the GM does not have to look it up.
 - [x] Guard `scripts/` directory files match `package.json` scripts declaration, so a script rename cannot strand the workflow.

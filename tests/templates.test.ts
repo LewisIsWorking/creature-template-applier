@@ -195,6 +195,7 @@ describe('elemental templates', () => {
     expect(speeds(rulesOf('air', facts({ level: 7 })))).toEqual([]);
     expect(findTemplate('air')!.build(facts({ level: 7 }), {}).byHand[0]).toContain('no ranged attacks');
     expect(findTemplate('air')!.build(facts({ level: 8 }), {}).byHand).toHaveLength(1);
+    expect(speeds(rulesOf('air', facts({ level: 8, canFly: true, speeds: { land: 25, fly: 60 }, highestSpeed: 60 })))).toEqual([]);
   });
 
   it('Earth: tremorsense 60 imprecise, burrow 20 or 40', () => {
@@ -284,6 +285,9 @@ describe('ancestry templates', () => {
     expect(keyed(merfolk, 'ActiveEffectLike').find((r) => r['path'] === 'system.movement.speeds.land.base')).toMatchObject({ mode: 'override', value: 5 });
     expect(keyed(merfolk, 'BaseSpeed')).toEqual([{ key: 'BaseSpeed', selector: 'swim', value: 25 }]);
     expect(addedTraits(merfolk)).toEqual(['merfolk', 'amphibious']);
+    expect(keyed(rulesOf('merfolk', facts({ speeds: { swim: 50 }, highestSpeed: 50 })), 'BaseSpeed')).toEqual([]);
+    expect(keyed(rulesOf('athamaru', facts({ speeds: { swim: 40 }, highestSpeed: 40 })), 'BaseSpeed')).toEqual([]);
+    expect(keyed(rulesOf('lizardfolk', facts({ speeds: { swim: 30 }, highestSpeed: 30 })), 'BaseSpeed')).toEqual([]);
   });
 
   it('Leshy: plant instead of humanoid, and Verdant Burst by level', () => {

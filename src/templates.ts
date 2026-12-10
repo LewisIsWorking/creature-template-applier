@@ -208,16 +208,20 @@ const ELEMENTAL: readonly CreatureTemplate[] = [
     name: 'Air',
     page: 67,
     summary: 'Air trait and Sussuran; flies at 8th level or higher.',
-    build: (facts) => ({
-      rules: [traits('air'), ...language(facts, 'sussuran'), ...(facts.level >= 8 ? [speed('fly', 25)] : [])],
-      abilities: [],
-      byHand: [
-        ...(facts.level >= 8
-          ? []
-          : ['Below 8th level, give it a 25-foot fly Speed only if it has no ranged attacks, or you remove them.']),
-        spells('air'),
-      ],
-    }),
+    build: (facts) => {
+      const fly = 25;
+      const canGrantFly = facts.level >= 8 && !facts.canFly && (facts.speeds.fly ?? 0) < fly;
+      return {
+        rules: [traits('air'), ...language(facts, 'sussuran'), ...(canGrantFly ? [speed('fly', fly)] : [])],
+        abilities: [],
+        byHand: [
+          ...(facts.level >= 8
+            ? []
+            : ['Below 8th level, give it a 25-foot fly Speed only if it has no ranged attacks, or you remove them.']),
+          spells('air'),
+        ],
+      };
+    },
   }),
   element({
     id: 'earth',
@@ -356,7 +360,7 @@ interface AncestrySpec {
   /** Traits removed besides human. */
   readonly alsoRemove?: readonly string[];
   readonly sense?: Rule;
-  readonly rules?: readonly Rule[];
+  readonly rules?: readonly Rule[] | ((facts: CreatureFacts) => readonly Rule[]);
   readonly abilities?: (facts: CreatureFacts) => readonly AbilitySpec[];
   readonly byHand?: readonly string[];
   readonly summary: string;
@@ -379,7 +383,7 @@ const ancestry = (a: AncestrySpec): CreatureTemplate => ({
       ...a.languages.map((value): Rule => ({ key: 'ActiveEffectLike', mode: 'add', path: 'system.details.languages.value', value })),
       ...(a.small ? [{ key: 'CreatureSize', value: 'sm' }] : []),
       ...(a.sense ? [a.sense] : []),
-      ...(a.rules ?? []),
+      ...(typeof a.rules === 'function' ? a.rules(facts) : (a.rules ?? [])),
     ],
     abilities: a.abilities?.(facts) ?? [],
     byHand: a.byHand ?? [],
@@ -387,7 +391,7 @@ const ancestry = (a: AncestrySpec): CreatureTemplate => ({
 });
 
 const ANCESTRY: readonly CreatureTemplate[] = [
-  ancestry({ id: 'athamaru', name: 'Athamaru', page: 151, languages: ['thalassic'], alsoTraits: ['amphibious'], sense: lowLight, rules: [speed('swim', 25)], summary: 'Athamaru and amphibious traits, Thalassic, low-light vision and a 25-foot swim Speed.' }),
+  ancestry({ id: 'athamaru', name: 'Athamaru', page: 151, languages: ['thalassic'], alsoTraits: ['amphibious'], sense: lowLight, rules: (facts) => ((facts.speeds.swim ?? 0) < 25 ? [speed('swim', 25)] : []), summary: 'Athamaru and amphibious traits, Thalassic, low-light vision and a 25-foot swim Speed.' }),
   ancestry({ id: 'catfolk', name: 'Catfolk', page: 168, languages: ['amurrun'], sense: lowLight, summary: 'Catfolk trait, Amurrun and low-light vision.' }),
   ancestry({
     id: 'dwarf',
@@ -467,7 +471,7 @@ const ANCESTRY: readonly CreatureTemplate[] = [
     name: 'Lizardfolk',
     page: 169,
     languages: ['iruxi'],
-    rules: [speed('swim', 15)],
+    rules: (facts) => ((facts.speeds.swim ?? 0) < 15 ? [speed('swim', 15)] : []),
     abilities: () => [
       {
         slug: 'deep-breath',
@@ -488,7 +492,7 @@ const ANCESTRY: readonly CreatureTemplate[] = [
     languages: ['thalassic'],
     alsoTraits: ['amphibious'],
     sense: lowLight,
-    rules: [landSpeed('override', 5), speed('swim', 25)],
+    rules: (facts) => [landSpeed('override', 5), ...((facts.speeds.swim ?? 0) < 25 ? [speed('swim', 25)] : [])],
     byHand: ['A supramarine chair (use the wheelchair rules) gives it a land Speed equal to its swim Speed.'],
     summary: 'Merfolk and amphibious traits, Thalassic, low-light vision, a 5-foot Speed and a 25-foot swim Speed.',
   }),
