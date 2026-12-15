@@ -210,7 +210,7 @@ const ELEMENTAL: readonly CreatureTemplate[] = [
     summary: 'Air trait and Sussuran; flies at 8th level or higher.',
     build: (facts) => {
       const fly = 25;
-      const canGrantFly = facts.level >= 8 && !facts.canFly && (facts.speeds.fly ?? 0) < fly;
+      const canGrantFly = facts.level >= 8 && !facts.canFly && (facts.speeds['fly'] ?? 0) < fly;
       return {
         rules: [traits('air'), ...language(facts, 'sussuran'), ...(canGrantFly ? [speed('fly', fly)] : [])],
         abilities: [],
@@ -235,7 +235,7 @@ const ELEMENTAL: readonly CreatureTemplate[] = [
           traits('earth'),
           ...language(facts, 'petran'),
           { key: 'Sense', selector: 'tremorsense', acuity: 'imprecise', range: 60 },
-          ...((facts.speeds.burrow ?? 0) < burrow ? [speed('burrow', burrow)] : []),
+          ...((facts.speeds['burrow'] ?? 0) < burrow ? [speed('burrow', burrow)] : []),
         ],
         abilities: [],
         byHand: [spells('earth')],
@@ -289,7 +289,7 @@ const ELEMENTAL: readonly CreatureTemplate[] = [
           ...language(facts, 'thalassic'),
           hp('water', elementSteps([-6, -10, -20, -30])),
           resistance('fire', byLevel(elementSteps([3, 5, 10, 15]))),
-          ...((facts.speeds.swim ?? 0) < swim ? [speed('swim', swim)] : []),
+          ...((facts.speeds['swim'] ?? 0) < swim ? [speed('swim', swim)] : []),
         ],
         abilities: [],
         byHand: [spells('water')],
@@ -391,7 +391,7 @@ const ancestry = (a: AncestrySpec): CreatureTemplate => ({
 });
 
 const ANCESTRY: readonly CreatureTemplate[] = [
-  ancestry({ id: 'athamaru', name: 'Athamaru', page: 151, languages: ['thalassic'], alsoTraits: ['amphibious'], sense: lowLight, rules: (facts) => ((facts.speeds.swim ?? 0) < 25 ? [speed('swim', 25)] : []), summary: 'Athamaru and amphibious traits, Thalassic, low-light vision and a 25-foot swim Speed.' }),
+  ancestry({ id: 'athamaru', name: 'Athamaru', page: 151, languages: ['thalassic'], alsoTraits: ['amphibious'], sense: lowLight, rules: (facts) => ((facts.speeds['swim'] ?? 0) < 25 ? [speed('swim', 25)] : []), summary: 'Athamaru and amphibious traits, Thalassic, low-light vision and a 25-foot swim Speed.' }),
   ancestry({ id: 'catfolk', name: 'Catfolk', page: 168, languages: ['amurrun'], sense: lowLight, summary: 'Catfolk trait, Amurrun and low-light vision.' }),
   ancestry({
     id: 'dwarf',
@@ -471,7 +471,7 @@ const ANCESTRY: readonly CreatureTemplate[] = [
     name: 'Lizardfolk',
     page: 169,
     languages: ['iruxi'],
-    rules: (facts) => ((facts.speeds.swim ?? 0) < 15 ? [speed('swim', 15)] : []),
+    rules: (facts) => ((facts.speeds['swim'] ?? 0) < 15 ? [speed('swim', 15)] : []),
     abilities: () => [
       {
         slug: 'deep-breath',
@@ -492,7 +492,7 @@ const ANCESTRY: readonly CreatureTemplate[] = [
     languages: ['thalassic'],
     alsoTraits: ['amphibious'],
     sense: lowLight,
-    rules: (facts) => [landSpeed('override', 5), ...((facts.speeds.swim ?? 0) < 25 ? [speed('swim', 25)] : [])],
+    rules: (facts) => [landSpeed('override', 5), ...((facts.speeds['swim'] ?? 0) < 25 ? [speed('swim', 25)] : [])],
     byHand: ['A supramarine chair (use the wheelchair rules) gives it a land Speed equal to its swim Speed.'],
     summary: 'Merfolk and amphibious traits, Thalassic, low-light vision, a 5-foot Speed and a 25-foot swim Speed.',
   }),
