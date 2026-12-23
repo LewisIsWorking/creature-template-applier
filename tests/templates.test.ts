@@ -195,14 +195,20 @@ describe('elemental templates', () => {
     expect(speeds(rulesOf('air', facts({ level: 7 })))).toEqual([]);
     expect(findTemplate('air')!.build(facts({ level: 7 }), {}).byHand[0]).toContain('no ranged attacks');
     expect(findTemplate('air')!.build(facts({ level: 8 }), {}).byHand).toHaveLength(1);
-    expect(speeds(rulesOf('air', facts({ level: 8, canFly: true, speeds: { land: 25, fly: 60 }, highestSpeed: 60 })))).toEqual([]);
+  });
+
+  it('Air raises a slower fly Speed to 25 at 8th level', () => {
+    expect(speeds(rulesOf('air', facts({ level: 8, canFly: true, speeds: { land: 25, fly: 10 }, highestSpeed: 25 })))).toEqual([['fly', 25]]);
+  });
+
+  it('Air adds fly 25 even to a faster flier and leaves the choice to the system', () => {
+    expect(speeds(rulesOf('air', facts({ level: 8, speeds: { fly: 60 }, canFly: true })))).toEqual([['fly', 25]]);
   });
 
   it('Earth: tremorsense 60 imprecise, burrow 20 or 40', () => {
     expect(keyed(rulesOf('earth'), 'Sense')).toEqual([{ key: 'Sense', selector: 'tremorsense', acuity: 'imprecise', range: 60 }]);
     expect(speeds(rulesOf('earth', facts({ level: 7 })))).toEqual([['burrow', 20]]);
     expect(speeds(rulesOf('earth', facts({ level: 8 })))).toEqual([['burrow', 40]]);
-    expect(speeds(rulesOf('earth', facts({ level: 8, speeds: { land: 25, burrow: 50 }, highestSpeed: 50 })))).toEqual([]);
     expect(speeds(rulesOf('earth', facts({ level: 8, speeds: { land: 25, burrow: 10 }, highestSpeed: 25 })))).toEqual([['burrow', 40]]);
   });
 
@@ -227,8 +233,11 @@ describe('elemental templates', () => {
     expect(addedTraits(rulesOf('water', facts(), { aquatic: true }))).toEqual(['water', 'aquatic']);
     expect(speeds(rulesOf('water', facts({ level: 7 })))).toEqual([['swim', 25]]);
     expect(speeds(rulesOf('water', facts({ level: 8 })))).toEqual([['swim', 40]]);
-    expect(speeds(rulesOf('water', facts({ level: 8, speeds: { land: 25, swim: 50 }, highestSpeed: 50 })))).toEqual([]);
     expect(speeds(rulesOf('water', facts({ level: 8, speeds: { land: 25, swim: 10 }, highestSpeed: 25 })))).toEqual([['swim', 40]]);
+  });
+
+  it('Water adds its swim Speed whatever swim the creature has', () => {
+    expect(speeds(rulesOf('water', facts({ level: 8, speeds: { land: 25, swim: 50 }, highestSpeed: 50 })))).toEqual([['swim', 40]]);
   });
 
   it('Wood: HP up 10/20/40/60, weak to fire and axes, plant optional', () => {
@@ -285,9 +294,6 @@ describe('ancestry templates', () => {
     expect(keyed(merfolk, 'ActiveEffectLike').find((r) => r['path'] === 'system.movement.speeds.land.base')).toMatchObject({ mode: 'override', value: 5 });
     expect(keyed(merfolk, 'BaseSpeed')).toEqual([{ key: 'BaseSpeed', selector: 'swim', value: 25 }]);
     expect(addedTraits(merfolk)).toEqual(['merfolk', 'amphibious']);
-    expect(keyed(rulesOf('merfolk', facts({ speeds: { swim: 50 }, highestSpeed: 50 })), 'BaseSpeed')).toEqual([]);
-    expect(keyed(rulesOf('athamaru', facts({ speeds: { swim: 40 }, highestSpeed: 40 })), 'BaseSpeed')).toEqual([]);
-    expect(keyed(rulesOf('lizardfolk', facts({ speeds: { swim: 30 }, highestSpeed: 30 })), 'BaseSpeed')).toEqual([]);
   });
 
   it('Leshy: plant instead of humanoid, and Verdant Burst by level', () => {
