@@ -65,9 +65,12 @@ function dialogContent(actor: any): string {
   const removals = applied
     .map((id) => `<label><input type="checkbox" name="remove.${id}"> Remove ${esc(findTemplate(id)?.name ?? id)}</label>`)
     .join('<br>');
+  const addSelect = options
+    ? `<select name="template"><option value="">(none)</option>${options}</select>`
+    : `<p class="hint">All templates are already applied.</p><input type="hidden" name="template" value="">`;
   return `
     <div class="form-group"><label>Add</label>
-      <select name="template"><option value="">(none)</option>${options}</select></div>
+      ${addSelect}</div>
     <div class="form-group"><label>Mindless</label><input type="checkbox" name="mindless">
       <p class="hint">Undead and Skeleton only.</p></div>
     <div class="form-group"><label>Aquatic</label><input type="checkbox" name="aquatic">
@@ -98,11 +101,17 @@ async function openDialog(actor: any): Promise<void> {
     rejectClose: false,
   });
   if (!data) return;
+  let removed = 0;
   for (const [key, value] of Object.entries(data)) {
-    if (key.startsWith('remove.') && value === true) await remove(actor, key.slice('remove.'.length));
+    if (key.startsWith('remove.') && value === true) {
+      removed += await remove(actor, key.slice('remove.'.length));
+    }
   }
   const id = String(data['template'] ?? '');
-  if (!id) return;
+  if (!id) {
+    if (removed > 0) ui.notifications.info(`Removed ${removed} template item${removed === 1 ? '' : 's'} from ${actor.name}.`);
+    return;
+  }
   const template = findTemplate(id);
   if (!template) return;
   const choices: TemplateChoices = {

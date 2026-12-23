@@ -156,6 +156,7 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
 - [x] Guard `package.json` `verify` includes `node scripts/check-dist.ts`, so
   dist integrity cannot be skipped by a script reorder.
 - [x] Guard `module.json` stays the `0.0.0` placeholder and `release.yml` runs `scripts/stamp-manifest.ts` before packaging, so the release stamp cannot drift.
+- [x] Fix Ghost/Shadow flight when the creature has no Speed: leave the fly Speed off and tell the GM by hand instead of adding fly 0.
 - [x] Guard `scripts/` directory files match `package.json` scripts declaration, so a script rename cannot strand the workflow.
 - [x] Guard `src/live-check-result.ts` exports `summarizeLiveCheck`, `LiveCheckResult`, and `LiveCheckSummary`, so the live-check contract cannot drift silently.
 
@@ -179,3 +180,6 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   so the documented check entry point cannot drift.
 - [x] Guard `package.json` `verify` includes `node scripts/check-dist.ts`, so
   dist integrity cannot be skipped by a script reorder.
+- [x] Zombie without a slowed UUID: name the Compendium slowed condition to grant in the by-hand step, so the GM does not have to look it up.
+- [x] Apply dialog: show all-applied state and confirm removal-only submit.
+- [x] Apply dialog: report removed template item count when removing.
