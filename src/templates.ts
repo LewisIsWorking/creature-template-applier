@@ -1,3 +1,4 @@
+/** FM-S5a proof: deliberate temporary comment with no changeset, reverted in the next commit. */
 /**
  * The creature templates, as data. Each one turns into PF2e rule elements on a single effect item,
  * plus ability items, so applying a template never edits the creature's own statistics and removing
